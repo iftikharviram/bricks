@@ -9,17 +9,19 @@
 
 ## 2. Configure secrets
 
-Copy `.env.docker.example` to `.env` and replace every `REPLACE_...` value with strong random secrets.
+From the **repository root**, copy `.env.docker.example` to `.env` and replace every `REPLACE_...` value with strong random secrets.
 
 Never commit `.env` to Git.
 
 ## 3. Start the ERP
 
+From the **repository root**:
+
 ```bash
 docker compose up -d --build
 ```
 
-The frontend and API will be served from the same origin. The frontend proxies `/api/*` to the backend container.
+Services: `db` (PostgreSQL 18), `backend` (FastAPI, published on `BACKEND_PORT`, default 8000), `frontend` (nginx, published on `APP_PORT`, default 80 — set `APP_PORT=8080` if port 80 is taken). The frontend and API are served from the same origin: nginx proxies `/api/*` to the backend container.
 
 ## 4. Verify
 
