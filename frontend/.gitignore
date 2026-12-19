@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Android / Capacitor build artifacts (regenerate: npm run build && npx cap sync android)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/
+
+# Logs & editor
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
